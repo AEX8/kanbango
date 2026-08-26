@@ -8,6 +8,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/AEX8/kanbango/config"
+	"github.com/AEX8/kanbango/internal/repository/generated"
 )
 
 func main() {
@@ -24,6 +25,8 @@ func main() {
 		log.Fatalf("database ping failed: %v", err)
 	}
 	log.Println("connected to database successfully")
+
+	queries := repository.New(pool)
 
 	router := gin.Default()
 
